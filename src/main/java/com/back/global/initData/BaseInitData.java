@@ -5,16 +5,19 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import com.back.domain.search.service.SearchProductService;
 
 @Configuration
 @RequiredArgsConstructor
 public class BaseInitData {
     private final ProductService productService;
+    private final SearchProductService searchProductService;
 
     @Bean
     public ApplicationRunner baseInitDataRunner() {
         return args -> {
             work1();
+            searchProductService.syncAll();
         };
     }
 
